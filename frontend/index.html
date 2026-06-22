@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI NPC & Asset Forge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="glitch-header">
+        <h1 data-text="AI NPC FORGE">AI NPC FORGE</h1>
+        <p>沉浸式角色與資產生成引擎</p>
+      </header>
+
+      <main class="container">
+        <section class="input-panel glass-panel">
+          <h2>[ SYSTEM.INPUT ]</h2>
+          <form id="npcForm">
+            <div class="form-group">
+              <label for="world">世界觀設定 (World Setting)</label>
+              <textarea id="world" required placeholder="例如：西元 2077 年，充滿霓虹燈與高科技犯罪的夜城..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="role">角色定位 (Character Role)</label>
+              <input type="text" id="role" required placeholder="例如：黑市義體醫生">
+            </div>
+            <button type="submit" class="cyber-button">
+              <span class="btn-text">INITIALIZE_GENERATION</span>
+            </button>
+          </form>
+          <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Ollama is dreaming...</p>
+          </div>
+        </section>
+
+        <section class="output-panel glass-panel hidden" id="resultPanel">
+          <h2>[ SYSTEM.OUTPUT ]</h2>
+          <div class="result-grid">
+            <div class="image-container">
+              <img id="npcImage" src="" alt="NPC Portrait" />
+              <div class="image-overlay"></div>
+            </div>
+            <div class="data-container">
+              <h3 id="npcName" class="neon-text"></h3>
+              <div class="data-section">
+                <h4>[ BACKGROUND ]</h4>
+                <p id="npcBackground"></p>
+              </div>
+              <div class="data-section">
+                <h4>[ VISUAL PROMPT ]</h4>
+                <p id="npcVisualPrompt" class="code-font"></p>
+              </div>
+              <div class="data-section">
+                <h4>[ DIALOGUE TREE ]</h4>
+                <pre id="npcDialogueTree"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
